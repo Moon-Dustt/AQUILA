@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AQUILA — Dark Roast Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Tenor+Sans&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+    <svg class="cursor-ring" viewBox="0 0 80 80">
+      <path id="cp" d="M40,40 m-32,0 a32,32 0 1,1 64,0 a32,32 0 1,1 -64,0" fill="none"/>
+      <text><textPath href="#cp" startOffset="0%">ORDER · EXPLORE · AQUILA · ORDER · EXPLORE ·</textPath></text>
+    </svg>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-name">AQUILA</div>
+    <div class="loader-tag">Dark Roast Atelier</div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="#" class="nav-logo">AQUILA</a>
+    <nav class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#origin">Origin</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#order">Order</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-tag">Lagos · NG</span>
+      <button class="nav-cart" id="navCart" title="View your order">
+        <span class="nav-cart-badge" id="navCartBadge">0</span>
+        <span class="nav-cart-icon">☕</span>
+        <span>Order</span>
+      </button>
+      <button class="btn-reserve" id="navReserve">Reserve a Table</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✦</span>
+    <div class="toast-text">
+      <div class="toast-name" id="toastName">Obsidian Espresso</div>
+      <div class="toast-sub">Added to your order</div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mob-menu" id="mobMenu">
+    <nav>
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#origin">Origin</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#order">Order</a>
+      <a href="#" id="mobReserve">Reserve</a>
+    </nav>
+    <div class="mob-footer">Lagos · NG — 14 Broad St</div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="eline"></span>Specialty Coffee · Est. 2018</div>
+      <h1 class="hero-h1">
+        <span class="ln">Where</span>
+        <span class="ln"><em>Darkness</em></span>
+        <span class="ln">Blooms</span>
+      </h1>
+      <p class="hero-sub">Sourced from forgotten highlands.<br>Roasted in obsessive silence.</p>
+      <div class="hero-btns">
+        <a href="#order" class="btn-w"><span>Order Now</span><svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg></a>
+        <a href="#story" class="btn-txt">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-meta l"><span>14.023°N</span><div class="meta-line"></div><span>Lagos</span></div>
+    <div class="hero-meta r"><span>2026</span><div class="meta-line"></div><span>NG</span></div>
+    <div class="hero-scroll"><div class="scroll-dot"></div><span>Scroll</span></div>
+    <div class="hero-bgword">AQUILA</div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Ethiopia Yirgacheffe</span><span class="dot">✦</span><span>Panama Geisha</span><span class="dot">✦</span><span>Colombia Huila</span><span class="dot">✦</span><span>Kenya AA</span><span class="dot">✦</span><span>Yemen Mocha</span><span class="dot">✦</span><span>Guatemala Antigua</span><span class="dot">✦</span><span>Indonesia Sumatra</span><span class="dot">✦</span><span>Brazil Cerrado</span><span class="dot">✦</span><span>Ethiopia Yirgacheffe</span><span class="dot">✦</span><span>Panama Geisha</span><span class="dot">✦</span><span>Colombia Huila</span><span class="dot">✦</span><span>Kenya AA</span><span class="dot">✦</span><span>Yemen Mocha</span><span class="dot">✦</span><span>Guatemala Antigua</span><span class="dot">✦</span><span>Indonesia Sumatra</span><span class="dot">✦</span><span>Brazil Cerrado</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- Story — FIX 1: badge moved below frame -->
+  <section class="story" id="story">
+    <div class="sec-num" data-r>01</div>
+    <div class="story-grid">
+      <div>
+        <div class="eyebrow" data-r>The Atelier</div>
+        <h2 class="sec-title" data-r data-d="1">Coffee is not a commodity.<br><em>It is an argument.</em></h2>
+        <p class="body-p" data-r data-d="2">We started AQUILA because we were tired of being sold mediocrity in beautiful packaging. We wanted coffee that demanded something from you — attention, patience, presence.</p>
+        <p class="body-p" data-r data-d="3">We travel to the farms ourselves. We watch the cherries dry on raised beds. We sit with the roaster until the profile is exactly right. No shortcuts. No compromises.</p>
+        <div class="stats-row" data-r data-d="4">
+          <div><div class="stat-n">17</div><div class="stat-l">Origins</div></div>
+          <div class="stat-sep"></div>
+          <div><div class="stat-n">6</div><div class="stat-l">Years</div></div>
+          <div class="stat-sep"></div>
+          <div><div class="stat-n">40k</div><div class="stat-l">Cups Served</div></div>
+        </div>
+      </div>
+      <div class="story-visual" data-r data-d="2">
+        <div class="story-frame">
+          <div class="story-frame-inner">
+            <!-- Replace SVG with <img src="your-photo.jpg"> for a real photo -->
+            <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="sg1" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#2a1a08"/><stop offset="55%" stop-color="#110804"/><stop offset="100%" stop-color="#060402"/></radialGradient>
+                <radialGradient id="sg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(200,155,70,.1)"/><stop offset="100%" stop-color="rgba(200,155,70,0)"/></radialGradient>
+                <filter id="gf"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <ellipse cx="250" cy="300" rx="215" ry="270" fill="url(#sg1)"/>
+              <ellipse cx="250" cy="300" rx="215" ry="270" fill="url(#sg2)"/>
+              <circle cx="250" cy="300" r="195" fill="none" stroke="rgba(200,155,70,.05)" stroke-width="1"/>
+              <circle cx="250" cy="300" r="165" fill="none" stroke="rgba(200,155,70,.08)" stroke-width=".6"/>
+              <circle cx="250" cy="300" r="125" fill="none" stroke="rgba(200,155,70,.11)" stroke-width=".6"/>
+              <circle cx="250" cy="300" r="145" fill="none" stroke="rgba(200,155,70,.06)" stroke-width=".8" stroke-dasharray="3 8"/>
+              <ellipse cx="250" cy="300" rx="70" ry="105" fill="rgba(10,6,2,.92)" stroke="rgba(200,155,70,.32)" stroke-width="1.2"/>
+              <path d="M250 203 C233 248 233 352 250 397" fill="none" stroke="rgba(200,155,70,.52)" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="233" cy="252" rx="13" ry="22" fill="rgba(200,155,70,.07)" transform="rotate(-12,233,252)"/>
+              <line x1="52" y1="76" x2="90" y2="76" stroke="rgba(200,155,70,.28)" stroke-width="1"/><line x1="52" y1="76" x2="52" y2="114" stroke="rgba(200,155,70,.28)" stroke-width="1"/>
+              <line x1="448" y1="76" x2="410" y2="76" stroke="rgba(200,155,70,.28)" stroke-width="1"/><line x1="448" y1="76" x2="448" y2="114" stroke="rgba(200,155,70,.28)" stroke-width="1"/>
+              <line x1="52" y1="524" x2="90" y2="524" stroke="rgba(200,155,70,.28)" stroke-width="1"/><line x1="52" y1="524" x2="52" y2="486" stroke="rgba(200,155,70,.28)" stroke-width="1"/>
+              <line x1="448" y1="524" x2="410" y2="524" stroke="rgba(200,155,70,.28)" stroke-width="1"/><line x1="448" y1="524" x2="448" y2="486" stroke="rgba(200,155,70,.28)" stroke-width="1"/>
+              <circle cx="98" cy="152" r="2.4" fill="rgba(200,155,70,.5)" filter="url(#gf)"/>
+              <circle cx="402" cy="448" r="2" fill="rgba(200,155,70,.4)" filter="url(#gf)"/>
+              <text x="250" y="558" text-anchor="middle" font-family="'DM Mono',monospace" font-size="8.5" letter-spacing="6" fill="rgba(200,155,70,.28)">SINGLE ORIGIN</text>
+            </svg>
+          </div>
+          <div class="fc tl"></div><div class="fc tr"></div><div class="fc bl"></div><div class="fc br"></div>
+        </div>
+        <!-- Badge now BELOW the frame, not floating over it -->
+        <div class="story-badge">
+          <div class="badge-n">98</div>
+          <div class="badge-l">Cup Score<br>SCA Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu — FIX 2: each card has SVG drink image + Add to Order button -->
+  <section class="menu-sec" id="menu">
+    <div class="menu-bgtext">MENU</div>
+    <div class="menu-hdr">
+      <div class="sec-num" data-r>02</div>
+      <div class="eyebrow" data-r>The Offering</div>
+      <h2 class="sec-title" data-r data-d="1">Curated with<br><em>unreasonable care</em></h2>
+      <div class="filter-row" data-r data-d="2">
+        <button class="fb on" data-f="all">All</button>
+        <button class="fb" data-f="hot">Hot</button>
+        <button class="fb" data-f="cold">Cold</button>
+        <button class="fb" data-f="rare">Rare</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- Origin -->
+  <section class="origin-sec" id="origin">
+    <div class="sec-num" data-r>03</div>
+    <div class="eyebrow" data-r>The Source</div>
+    <h2 class="sec-title" data-r data-d="1">Every cup has<br><em>coordinates</em></h2>
+    <div class="origin-grid" data-r data-d="2">
+      <div class="oc"><div class="oc-flag">🇪🇹</div><div class="oc-name">Ethiopia</div><div class="oc-region">Yirgacheffe · Gedeo Zone</div><div class="oc-notes">Blueberry · Jasmine · Bergamot</div><div class="oc-alt">2,200m alt.</div></div>
+      <div class="oc"><div class="oc-flag">🇨🇴</div><div class="oc-name">Colombia</div><div class="oc-region">Huila · San Agustín</div><div class="oc-notes">Caramel · Red Apple · Almond</div><div class="oc-alt">1,800m alt.</div></div>
+      <div class="oc"><div class="oc-flag">🇵🇦</div><div class="oc-name">Panama</div><div class="oc-region">Boquete · Chiriquí</div><div class="oc-notes">Peach · Rose · Honey</div><div class="oc-alt">1,600m alt.</div></div>
+      <div class="oc"><div class="oc-flag">🇰🇪</div><div class="oc-name">Kenya</div><div class="oc-region">Nyeri · Central Province</div><div class="oc-notes">Black Currant · Tomato · Cedar</div><div class="oc-alt">1,900m alt.</div></div>
+      <div class="oc"><div class="oc-flag">🇾🇪</div><div class="oc-name">Yemen</div><div class="oc-region">Haraz · Sana'a</div><div class="oc-notes">Dark Fruit · Spice · Chocolate</div><div class="oc-alt">2,400m alt.</div></div>
+      <div class="oc"><div class="oc-flag">🇬🇹</div><div class="oc-name">Guatemala</div><div class="oc-region">Antigua · Sacatepéquez</div><div class="oc-notes">Brown Sugar · Smoke · Citrus</div><div class="oc-alt">1,700m alt.</div></div>
+    </div>
+  </section>
+
+  <!-- Ritual -->
+  <section class="ritual-sec" id="ritual">
+    <div class="ritual-inner">
+      <div>
+        <div class="sec-num" data-r>04</div>
+        <div class="eyebrow" data-r>The Process</div>
+        <h2 class="sec-title" data-r data-d="1">Four acts.<br><em>One perfect cup.</em></h2>
+        <p class="body-p" data-r data-d="2">Every cup at AQUILA is the result of dozens of micro-decisions made across continents and months. We document every step so you can drink with understanding.</p>
+      </div>
+      <div class="ritual-steps">
+        <div class="rs" data-r><div class="rs-num">I</div><div><div class="rs-title">Source</div><p class="rs-text">Direct trade with 17 micro-farms. We visit. We cup. We pay above market.</p></div></div>
+        <div class="rs" data-r data-d="1"><div class="rs-num">II</div><div><div class="rs-title">Roast</div><p class="rs-text">Small-batch drum roasting. Profiles written per-origin, not per-style.</p></div></div>
+        <div class="rs" data-r data-d="2"><div class="rs-num">III</div><div><div class="rs-title">Rest</div><p class="rs-text">Minimum 7-day rest post-roast. CO₂ degasses. Flavor stabilizes.</p></div></div>
+        <div class="rs" data-r data-d="3"><div class="rs-num">IV</div><div><div class="rs-title">Serve</div><p class="rs-text">Ground to order. Dialed every hour. No stale shots. Ever.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Roast — FIX 3: "Order This Roast" links to #order -->
+  <section class="feat-sec">
+    <div class="feat-inner">
+      <div class="feat-cup" data-r>
+        <canvas id="cupCanvas" width="440" height="440"></canvas>
+      </div>
+      <div>
+        <div class="eyebrow" data-r>This Month's Roast</div>
+        <h2 class="feat-name" data-r data-d="1">Midnight<br><em>Bloom</em></h2>
+        <div class="feat-origin" data-r data-d="2"><span>Ethiopia · Yirgacheffe G1</span><span class="score-tag">98 pts</span></div>
+        <p class="body-p" data-r data-d="3">A natural-process Heirloom varietal. Fermented 28 days under a harvest moon. The result is wine-like, luminous, and unlike anything else in our lineup.</p>
+        <div class="taste-grid" data-r data-d="4">
+          <div class="ti"><span class="ti-dot">◉</span>Blueberry</div>
+          <div class="ti"><span class="ti-dot">◉</span>Dark Chocolate</div>
+          <div class="ti"><span class="ti-dot">◉</span>Rose Water</div>
+          <div class="ti"><span class="ti-dot">◉</span>Bergamot</div>
+          <div class="ti"><span class="ti-dot">◉</span>Brown Sugar</div>
+          <div class="ti"><span class="ti-dot">◉</span>Dried Fig</div>
+        </div>
+        <!-- FIX 3: points to #order -->
+        <div data-r data-d="5">
+          <a href="#order" class="btn-g" id="orderThisRoast"><span>Order This Roast</span><svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER SECTION (new) — FIX 2 & 5 -->
+  <section class="order-sec" id="order">
+    <div class="order-inner">
+      <div class="sec-num" data-r>05</div>
+      <div class="eyebrow" data-r>Place Your Order</div>
+      <h2 class="sec-title" data-r data-d="1">Ready when<br><em>you are</em></h2>
+      <div class="order-layout">
+        <!-- LEFT: menu quick-add list -->
+        <div data-r data-d="1">
+          <p class="body-p" style="margin-bottom:28px;">Browse below and add items directly to your order. We'll have it ready for pickup or deliver within Lagos.</p>
+          <div id="quickAddList"></div>
+        </div>
+        <!-- RIGHT: cart + checkout form -->
+        <div data-r data-d="2">
+          <div class="order-panel">
+            <div class="order-panel-title">Your Order</div>
+            <div class="order-toggle">
+              <button class="ot-btn on" id="otPickup">Pickup</button>
+              <button class="ot-btn" id="otDelivery">Delivery</button>
+            </div>
+            <div id="cartItems" class="order-items">
+              <div class="order-empty" id="cartEmpty">No items yet — add something from the menu.</div>
+            </div>
+            <div class="order-total">
+              <span class="order-total-label">Total</span>
+              <span class="order-total-val" id="cartTotal">₦0</span>
+            </div>
+            <div class="delivery-form" id="deliveryForm">
+              <div class="df df-row">
+                <div><label>Full Name</label><input type="text" id="oName" placeholder="Adaeze Okonkwo"/></div>
+                <div><label>Phone / WhatsApp</label><input type="tel" id="oPhone" placeholder="+234 800 000 0000"/></div>
+              </div>
+              <div class="df">
+                <label>Delivery Address</label>
+                <textarea id="oAddress" rows="2" placeholder="Street, area, Lagos…"></textarea>
+              </div>
+              <div class="df df-row">
+                <div><label>Preferred Time</label>
+                  <select id="oTime">
+                    <option value="">Select time</option>
+                    <option>ASAP</option><option>30 mins</option><option>1 hour</option><option>2 hours</option><option>Schedule for later</option>
+                  </select>
+                </div>
+                <div><label>Notes (optional)</label><input type="text" id="oNotes" placeholder="Extra shot, oat milk…"/></div>
+              </div>
+            </div>
+            <button class="btn-place-order" id="placeOrderBtn">
+              <span>Place Order</span>
+              <svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg>
+            </button>
+            <p class="order-note">Payment on delivery or pickup. WhatsApp confirmation within 5 mins.</p>
+          </div>
+          <div class="order-success" id="orderSuccess">
+            <div class="os-icon">✦</div>
+            <div class="os-title">Order Placed!</div>
+            <p class="os-sub">We've received your order and will confirm via WhatsApp within 5 minutes.<br>Thank you for choosing AQUILA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials — FIX 4: 4 cards, pure one-at-a-time, arrows work -->
+  <section class="testi-sec">
+    <div class="eyebrow c" data-r>Voices</div>
+    <h2 class="sec-title c" data-r data-d="1">What people<br><em>actually say</em></h2>
+    <div class="testi-wrap">
+      <div class="testi-track" id="testiTrack">
+        <div class="tc"><div class="tc-stars">✦ ✦ ✦ ✦ ✦</div><p>"The Midnight Bloom changed how I understand coffee. I tasted blueberry jam and rose petal in a cup of black coffee. Genuinely mind-altering."</p><div class="tc-author"><div class="tc-av">A</div><div><span class="tc-name">Adaeze Okonkwo</span><div class="tc-role">Coffee Educator · Lagos</div></div></div></div>
+        <div class="tc"><div class="tc-stars">✦ ✦ ✦ ✦ ✦</div><p>"I've had espresso in Milan, Vienna, and Melbourne. AQUILA's Obsidian is quieter than all of them — and more precise. Less ego, more excellence."</p><div class="tc-author"><div class="tc-av">K</div><div><span class="tc-name">Kwame Asante</span><div class="tc-role">Travel Writer · Accra</div></div></div></div>
+        <div class="tc"><div class="tc-stars">✦ ✦ ✦ ✦ ✦</div><p>"A place where they actually know what they're doing. The pour over takes four minutes and every second of the wait is worth it. My Saturday ritual."</p><div class="tc-author"><div class="tc-av">F</div><div><span class="tc-name">Fatima Al-Hassan</span><div class="tc-role">Architect · Abuja</div></div></div></div>
+        <div class="tc"><div class="tc-stars">✦ ✦ ✦ ✦ ✦</div><p>"The cold brew vault is the only thing that gets me through Lagos traffic. I keep a flask in my car at all times. Don't judge me."</p><div class="tc-author"><div class="tc-av">T</div><div><span class="tc-name">Tunde Falola</span><div class="tc-role">Creative Director · Lagos</div></div></div></div>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="tn-btn" id="tPrev">←</button>
+      <div class="testi-dots" id="testiDots"></div>
+      <button class="tn-btn" id="tNext">→</button>
+    </div>
+  </section>
+
+  <!-- CTA — FIX 5: Order Online now goes to #order -->
+  <section class="cta-sec">
+    <div class="cta-inner">
+      <div class="cta-deco"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(200,160,80,.07)" stroke-width="1"/><circle cx="100" cy="100" r="55" fill="none" stroke="rgba(200,160,80,.05)" stroke-width="1"/><circle cx="100" cy="100" r="35" fill="none" stroke="rgba(200,160,80,.09)" stroke-width="1" stroke-dasharray="3 6"/></svg></div>
+      <div class="cta-text" data-r>
+        <h2 class="cta-h">Something<br><em>extraordinary</em><br>awaits.</h2>
+        <p class="cta-p">Visit us in-store, order online, or subscribe to our monthly roast box. Lagos delivery within 48h.</p>
+        <div class="cta-btns">
+          <a href="#order" class="btn-g"><span>Order Online</span><svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg></a>
+          <button class="btn-txt" id="ctaReserve">Reserve a Table</button>
+        </div>
+      </div>
+      <div class="cta-deco"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(200,160,80,.07)" stroke-width="1"/><circle cx="100" cy="100" r="50" fill="none" stroke="rgba(200,160,80,.05)" stroke-width="1"/></svg></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">AQUILA</div>
+        <p>Dark Roast Atelier. Obsessive about origin, process, and the final cup. Serving Lagos, shipping Nigeria-wide.</p>
+        <div class="social-row"><a href="#">IG</a><a href="#">TW</a><a href="#">FB</a></div>
+      </div>
+      <div class="footer-col"><div class="footer-col-t">Menu</div><a href="#menu">Espresso Bar</a><a href="#menu">Pour Over</a><a href="#menu">Cold Brew</a><a href="#menu">Rare Roasts</a></div>
+      <div class="footer-col"><div class="footer-col-t">Company</div><a href="#story">Our Story</a><a href="#ritual">The Roastery</a><a href="#origin">Direct Trade</a><a href="#">Wholesale</a></div>
+      <div class="footer-col"><div class="footer-col-t">Visit</div><a href="#">14 Broad Street, Lagos</a><a href="#"><span class="__cf_email__" data-cfemail="6e060b0202012e180f001a0f400009">[email&#160;protected]</span></a><a href="#">+234 800 AQUILA</a><a href="#">Mon–Sat · 7am–8pm</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 AQUILA Coffee. All rights reserved.</span>
+      <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <!-- Payment Modal -->
+  <div class="pay-overlay" id="payOverlay">
+    <div class="pay-box">
+      <div class="pay-header">
+        <div class="pay-title">Checkout <em>&</em> Pay</div>
+        <button class="pay-close" id="payClose">✕</button>
+      </div>
+
+      <!-- Step tabs -->
+      <div class="pay-steps">
+        <div class="pay-step-tab active" id="tabOrder">01 · Order</div>
+        <div class="pay-step-tab" id="tabDetails">02 · Details</div>
+        <div class="pay-step-tab" id="tabPayment">03 · Payment</div>
+      </div>
+
+      <!-- Step 1: Order Summary -->
+      <div class="pay-step-panel active" id="panelOrder">
+        <div class="pay-summary" id="paySummary"></div>
+        <div class="pay-divider"></div>
+        <div class="pay-total-row">
+          <span class="pay-total-label">Total</span>
+          <span class="pay-total-val" id="payTotal">₦0</span>
+        </div>
+        <div class="pay-actions">
+          <button class="btn-pay-back" id="payBackToOrder">← Edit Order</button>
+          <button class="btn-pay-next" id="payToDetails">
+            <span>Continue</span>
+            <svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Delivery Details -->
+      <div class="pay-step-panel" id="panelDetails">
+        <div class="pay-fg">
+          <label>Full Name</label>
+          <input type="text" id="payName" placeholder="Adaeze Okonkwo"/>
+        </div>
+        <div class="pay-fg">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="payPhone" placeholder="+234 800 000 0000"/>
+        </div>
+        <div class="pay-fg">
+          <label>Delivery or Pickup?</label>
+          <select id="payType">
+            <option value="pickup">Pickup — 14 Broad Street, Lagos</option>
+            <option value="delivery">Delivery — Lagos (48h)</option>
+          </select>
+        </div>
+        <div class="pay-fg" id="payAddrWrap" style="display:none;">
+          <label>Delivery Address</label>
+          <input type="text" id="payAddr" placeholder="Street, area, Lagos…"/>
+        </div>
+        <div class="pay-fg">
+          <label>Notes (optional)</label>
+          <input type="text" id="payNotes" placeholder="Extra shot, oat milk, specific time…"/>
+        </div>
+        <div class="pay-actions">
+          <button class="btn-pay-back" id="detailsBack">← Back</button>
+          <button class="btn-pay-next" id="payToPayment">
+            <span>Payment</span>
+            <svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment Method -->
+      <div class="pay-step-panel" id="panelPayment">
+        <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);margin-bottom:16px;">Select payment method</div>
+        <div class="pay-method-grid">
+          <div class="pay-method selected" data-method="transfer">
+            <span class="pay-method-icon">🏦</span>
+            <span class="pay-method-label">Bank Transfer</span>
+          </div>
+          <div class="pay-method" data-method="card">
+            <span class="pay-method-icon">💳</span>
+            <span class="pay-method-label">Debit Card</span>
+          </div>
+          <div class="pay-method" data-method="whatsapp">
+            <span class="pay-method-icon">📱</span>
+            <span class="pay-method-label">Pay on WhatsApp</span>
+          </div>
+          <div class="pay-method" data-method="cash">
+            <span class="pay-method-icon">💵</span>
+            <span class="pay-method-label">Cash on Delivery</span>
+          </div>
+        </div>
+
+        <!-- Bank transfer details (shown by default) -->
+        <div id="methodTransfer" style="background:var(--ink-3);padding:18px 20px;border:1px solid var(--g6);margin-bottom:16px;">
+          <div style="font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);margin-bottom:12px;">Transfer to</div>
+          <div style="font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:4px;">AQUILA Coffee Ltd</div>
+          <div style="font-family:var(--mono);font-size:.75rem;color:var(--gold);letter-spacing:.1em;margin-bottom:4px;">0123 456 7890</div>
+          <div style="font-family:var(--mono);font-size:.6rem;color:var(--g4);">First Bank Nigeria</div>
+        </div>
+        <div id="methodCard" style="display:none;">
+          <div class="pay-row">
+            <div class="pay-fg"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"/></div>
+            <div class="pay-fg"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"/></div>
+          </div>
+          <div class="pay-fg"><label>CVV</label><input type="text" placeholder="123" maxlength="3" style="max-width:120px;"/></div>
+        </div>
+        <div id="methodWhatsapp" style="display:none;background:var(--ink-3);padding:18px 20px;border:1px solid var(--g6);">
+          <div style="font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--g3);line-height:1.8;">We'll send your order summary to WhatsApp and you confirm payment there. Tap "Place Order" to proceed.</div>
+        </div>
+        <div id="methodCash" style="display:none;background:var(--ink-3);padding:18px 20px;border:1px solid var(--g6);">
+          <div style="font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--g3);line-height:1.8;">Pay in cash when you pick up your order or when it's delivered. Please have the exact amount ready.</div>
+        </div>
+        <div class="pay-actions">
+          <button class="btn-pay-back" id="paymentBack">← Back</button>
+          <button class="btn-pay-next" id="placePayOrder">
+            <span>Place Order</span>
+            <svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="pay-success" id="paySuccess">
+        <div class="pay-s-icon">✦</div>
+        <div class="pay-s-title">Order Confirmed</div>
+        <div class="pay-s-ref" id="payRef">REF: VNT-0000</div>
+        <p class="pay-s-sub">We've received your order and will confirm<br>via WhatsApp within 5 minutes.<br>Thank you for choosing AQUILA.</p>
+        <button class="btn-pay-done" id="payDone">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div class="modal-overlay" id="reserveModal">
+    <div class="modal-box">
+      <button class="modal-x" id="modalClose">✕</button>
+      <div class="modal-ey">Book a Visit</div>
+      <h2 class="modal-h">Reserve<br><em>Your Table</em></h2>
+      <p class="modal-sub">We take bookings for groups of 2 or more. Walk-ins welcome for solo visitors.</p>
+      <div class="form-body" id="formBody">
+        <div class="form-row">
+          <div class="fg"><label>Full Name</label><input type="text" id="bookName" placeholder="Adaeze Okonkwo"/></div>
+          <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Date</label><input type="date" id="bookDate"/></div>
+          <div class="fg"><label>Time</label>
+            <select id="bookTime">
+              <option value="">Select a time</option>
+              <option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Party Size</label>
+            <select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6+ guests</option></select>
+          </div>
+          <div class="fg"><label>Occasion (optional)</label><input type="text" placeholder="Birthday, meeting, date…"/></div>
+        </div>
+        <button class="btn-submit" id="bookSubmit">
+          <span>Confirm Reservation</span>
+          <svg viewBox="0 0 24 8"><path d="M0 4h22M18 1l4 3-4 3"/></svg>
+        </button>
+      </div>
+      <div class="modal-success" id="modalSuccess">
+        <div class="s-star">✦</div>
+        <div class="s-title">Reservation Received</div>
+        <p>We'll confirm via WhatsApp within the hour.<br>See you at 14 Broad Street, Lagos.</p>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
